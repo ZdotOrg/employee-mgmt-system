@@ -1,6 +1,8 @@
 import java.sql.*;
 import java.util.*;
 
+import old.Employee;
+
 public class DatabaseManager{
     private Connection connection;
 

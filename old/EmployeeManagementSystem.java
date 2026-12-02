@@ -1,5 +1,6 @@
 import java.sql.SQLException;
 import java.util.*;
+import old.Employee;
 
 public class EmployeeManagementSystem {
     private DatabaseManager db;
