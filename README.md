@@ -32,7 +32,7 @@ A Java application for managing employee records and generating pay reports, bac
 
 ### Prerequisites
 - JDK 17+
-- MySQL 8+ (or Docker)
+- Docker Desktop
 - Maven
 
 ### Setup
@@ -41,20 +41,40 @@ A Java application for managing employee records and generating pay reports, bac
    git clone https://github.com/ZdotOrg/employee-mgmt-system.git
    cd employee-mgmt-system
    ```
-2. Create the database and table:
+2. Start the database:
    ```bash
-   mysql -u root -p < schema.sql
+   docker compose up -d
    ```
-3. Configure your database credentials (environment variables or `application-local.properties`).
-4. Run the application.
+   This starts MySQL 8 in a container named `emp-mysql` and runs `db/schema.sql` on first startup, creating the `employee_management` database with sample data.
+3. Verify it's running:
+   ```bash
+   docker ps
+   docker exec -it emp-mysql mysql -uroot -proot -e "SELECT * FROM employee_management.employees;"
+   ```
+4. Run the application. *(Steps will be updated after the Spring Boot conversion.)*
 
+### Connecting with a SQL client (e.g., SQLTools)
+| Setting  | Value                 |
+|----------|-----------------------|
+| Host     | `localhost`           |
+| Port     | `3306`                |
+| User     | `root`                |
+| Password | `root`                |
+| Database | `employee_management` |
+
+### Resetting the database
+```bash
+docker compose down -v
+docker compose up -d
+```
+This deletes the data volume, so `schema.sql` runs again from scratch.
 > Setup steps will be updated as the Spring Boot conversion is completed.
 
 ## Roadmap
 
 - [x] Console-based CRUD and reports
-- [ ] `schema.sql` with sample data
-- [ ] Docker Compose for MySQL
+- [x] `schema.sql` with sample data
+- [x] Docker Compose for MySQL
 - [ ] Migrate to Spring Boot REST API
 - [ ] Validation and error handling
 - [ ] Tests
